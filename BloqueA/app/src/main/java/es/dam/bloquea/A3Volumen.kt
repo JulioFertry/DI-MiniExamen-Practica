@@ -120,21 +120,33 @@ fun PantallaVolumen() {
  * ────────────────────────────────────────────────────────────────────
  *  ✍  TUS RESPUESTAS
  * ────────────────────────────────────────────────────────────────────
- *  a) Volumen a 90:
- *     Marca "Silencio":
- *     ¿Qué hace la casilla?
- *     ¿Cómo lo resuelve la V2?
+ *  a) Volumen a 90: Se muestran 2 mensajes, ¡Cuidado con tus oídos! y Volumen alto
+ *     Marca "Silencio": No ocurre nada, solamente se marcaría la casilla pero no cambiaría nada
+ *     ¿Qué hace la casilla? Cambia el estado de silencio entre true y false, pero como esa
+ *      información no se la pasa a ningún otro elemento, no ocurre nada.
+ *     ¿Cómo lo resuelve la V2? Usando un when, cuando se da el caso de que silencio está marcado,
+ *      el when termina en el caso silencio porque es el primer caso, de esta forma solo se muestra
+ *      un texto. También le pone una condición al enabled del slider (enabled != silencio), el
+ *      estado de enabled siempre será el contrario al de silencio, por lo que cuando silencio es
+ *      true, enabled es false y bloquea cualquier cambio del slider.
  *
- *  b) Defecto 1:
- *        Problema:
- *        Lo resuelve en la V2:
+ *  b) Defecto 1: if y valores fijos
+ *        Problema: Los if que calculan el texto según el volumen no se excluyen entre sí y aunque
+ *          el hilo nunca va a entrar en 2 if diferentes porque los rangos no lo permiten, sigue
+ *          siendo una mala práctica. Además los valores del volumen son fijos.
+ *        Lo resuelve en la V2: Usa un when que excluye cada caso de los demás, además cada caso se
+ *          calcula en vez de guardarlos como números fijos.
  *
- *     Defecto 2:
- *        Problema:
- *        Lo resuelve en la V2:
+ *     Defecto 2: var silencio by remember { mutableStateOf(false) }
+ *        Problema: Eso no debería estar dentro del componente porque la vista no puede ver si está
+ *          en silencio o no.
+ *        Lo resuelve en la V2: Usa silencio = mudo y onSilencioCambiado = { mudo = it } en la
+ *          pantalla, de esta forma el estado de silencio lo puede ver la vista.
  *
- *     Defecto 3:
- *        Problema:
- *        Lo resuelve en la V2:
+ *  Para este necesité la guía porque no lo encontraba
+ *     Defecto 3: Recibe un MutableState<Float> y lo cambia él mismo
+ *        Problema: Obliga a guardar el volumen justo así; no sirve si viene de una data class o de
+ *          un cálculo. Además, cambia un dato de fuera sin avisar.
+ *        Lo resuelve en la V2: Recibe volumen: Float y avisa con onVolumenCambiado
  * ────────────────────────────────────────────────────────────────────
  */

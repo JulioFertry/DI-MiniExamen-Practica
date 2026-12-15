@@ -65,15 +65,19 @@ fun FiltroGeneros() {
  * ────────────────────────────────────────────────────────────────────
  *  ✍  TUS RESPUESTAS
  * ────────────────────────────────────────────────────────────────────
- *  a)
+ *  a) Está seleccionado Comedia porque en la lista de elegidos aparece Comedia
+ *      No se puede pulsar Terror porque pone que están enabled si el género es diferente
+ *      de Terror o si Comedia no está en elegidos, pero Comedia está en elegidos
+ *      El texto que aparece debajo es "Solo Comedia"
  *
+ *  b) Acción: 2 géneros, aparecen seleccionados Acción y Comedia
+ *     Comedia: Solo Acción, aparece seleccionado Acción
+ *     Terror: 2 géneros, aparecen seleccionados Acción y Terror
+ *     Acción: Solo Terror, aparece seleccionado Terror
  *
- *  b) Acción:
- *     Comedia:
- *     Terror:
- *     Acción:
- *
- *  c)
+ *  c) No se podría pulsar ninguno, al tener && se tienen que cumplir ambas condiciones para que un
+ *      género esté enabled, como la segunda condición siempre va a dar false porque Comedia si está
+ *      en la lista de elegidos, ningún género se podría pulsar.
  *
  * ────────────────────────────────────────────────────────────────────
  */
