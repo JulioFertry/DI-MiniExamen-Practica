@@ -51,26 +51,26 @@ fun AjustesJuego() {
 
     val nivel = when {
         volumen == 0f -> "Silencio"
-        volumen > 3f -> "Medio"
         volumen > 7f -> "Alto"
+        volumen > 3f -> "Medio"
         else -> "Bajo"
     }
 
     Column(Modifier.padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Música", Modifier.weight(1f))
-            Switch(checked = musica, onCheckedChange = { musica = !it })
+            Switch(checked = musica, onCheckedChange = { musica = it })
         }
         Slider(
             value = volumen,
             onValueChange = { volumen = it },
             valueRange = 0f..10f,
-            steps = 10,
+            steps = 9,
             enabled = musica,
         )
         Text("Volumen: ${volumen.toInt()} ($nivel)")
 
-        for (i in 0..dificultades.size) {
+        for (i in 0 until dificultades.size) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 RadioButton(selected = dificultad == dificultades[i], onClick = { dificultad = dificultades[i] })
                 Text(dificultades[i])
@@ -84,11 +84,30 @@ fun AjustesJuego() {
  * ────────────────────────────────────────────────────────────────────
  *  ✍  TUS RESPUESTAS
  * ────────────────────────────────────────────────────────────────────
- *  Nº | Línea | Qué falla                     | Línea corregida
- *  ───┼───────┼───────────────────────────────┼─────────────────────────
- *  1  |       |                               |
- *  2  |       |                               |
- *  3  |       |                               |
- *  4  |       |                               |
+ *  1) Líneas 54 y 55
+ *     Qué falla: El when termina en el primer caso que coincide. Un volumen de 8, 9 o 10 también
+ *      es mayor que 3, por lo que entra en "Medio" y nunca llega a "Alto".
+ *     Líneas corregidas:
+ *        volumen > 7f -> "Alto"
+ *        volumen > 3f -> "Medio"
+ *
+ *  2) Línea 62
+ *     Qué falla: El Switch no cambia nunca. it ya es el nuevo valor que va a tener el Switch, al
+ *      poner !it se vuelve a guardar el valor que ya tenía musica.
+ *     Línea corregida:
+ *        Switch(checked = musica, onCheckedChange = { musica = it })
+ *
+ *  3) Línea 68
+ *     Qué falla: El Slider no va de uno en uno. steps son los puntos intermedios, sin contar el 0
+ *      ni el 10, con steps = 10 quedan 11 tramos con decimales y al usar toInt() se ven valores
+ *      que no corresponden.
+ *     Línea corregida:
+ *        steps = 9
+ *
+ *  4) Línea 73
+ *     Qué falla: El for se sale de la lista. 0..dificultades.size incluye el 3, pero la lista solo
+ *      tiene las posiciones 0, 1 y 2, salta un IndexOutOfBoundsException y la app se cierra.
+ *     Línea corregida:
+ *        for (i in 0 until dificultades.size)
  * ────────────────────────────────────────────────────────────────────
  */
