@@ -29,11 +29,11 @@ Este repositorio tiene **4 proyectos de Android Studio**, uno por carpeta. Se ab
 
 Los enunciados están dentro del código, en `app/src/main/java/es/dam/<bloque>/`. Cada proyecto tiene un menú para ejecutar lo que has hecho.
 
-| Proyecto | Ficheros |
-|---|---|
-| `BloqueA` | `A1Pizza.kt`, `A2Generos.kt`, `A3Volumen.kt` |
-| `BloqueB` | `B1Ajustes.kt` |
-| `BloqueC` | `C1Traduccion.kt` y el layout `res/layout/ajustes_notificaciones.xml` |
+| Proyecto   | Ficheros                                                                                                             |
+| ---------- | -------------------------------------------------------------------------------------------------------------------- |
+| `BloqueA`  | `A1Pizza.kt`, `A2Generos.kt`, `A3Volumen.kt`                                                                         |
+| `BloqueB`  | `B1Ajustes.kt`                                                                                                       |
+| `BloqueC`  | `C1Traduccion.kt` y el layout `res/layout/ajustes_notificaciones.xml`                                                |
 | `BloqueDE` | `Datos.kt` (ya hecho), `D1SelectorAtributo.kt`, `D2CasillaHabilidad.kt`, `E1PantallaPersonaje.kt` y `F_Justifica.kt` |
 
 ## Cómo trabajar

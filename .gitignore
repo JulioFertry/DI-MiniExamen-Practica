@@ -10,3 +10,12 @@ app/build/
 .externalNativeBuild
 .cxx
 local.properties
+
+# Claude / Claude Code
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+**/.claude/
+**/CLAUDE.md
+**/CLAUDE.local.md
+.mcp.json
