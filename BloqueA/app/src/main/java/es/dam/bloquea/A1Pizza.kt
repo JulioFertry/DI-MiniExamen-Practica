@@ -87,17 +87,24 @@ fun Pizzeria() {
  * ────────────────────────────────────────────────────────────────────
  *  ✍  TUS RESPUESTAS
  * ────────────────────────────────────────────────────────────────────
- *  a)
+ *  a) Pizza básica: 8€
  *
- *  b) 1.
- *     2.
- *     3.
- *     4.
+ *  b) 1. Pizza con un extra: 9€ (Aparece marcado piña)
+ *     2. Combinación polémica: 14€ (Aparecen marcados piña, bacon y queso) -> Queso se marca
+ *         porque hay un onCheckedChange que lo marca cuando se marca bacon.
+ *     3. Pizza completa: 13€ (Aparecen marcados queso y bacon)
+ *     4. Pizza con un extra: 11€ (Aparece marcado bacon)
  *
- *  c)
+ *  c) Según yo lo entiendo cada vez que se marca o desmarca una checkbox se vuelve a recomponer la
+ *      vista, pero como cada vez que se cambia un check se comprueba con un onCheckedChange y se
+ *      vuelve a recalcular el precio, pues no se pierde el valor pese a no tener un remember.
  *
- *
- *  d)
- *
+ *  d) No entendía el enunciado y le pedí a claude que me explicase el enunciado, entiendo que por
+ *      ramas se refiere a líneas, y por paso 2 se refiere al segundo paso del ejercicio b, en cuyo
+ *      caso se habrían marcado piña y bacon, además queso se habría marcado solo.
+ *      Al intercambiar las 2 primeras líneas del when, el texto que se mostraría sería
+ *      "Pizza completa: 14€", porque el when termina en cuanto se da el primer caso que coincida,
+ *      al tener más de 2 toppings seleccionados entraría en "extras >= 2", y saldría del when.
+ *      El caso piña && bacon también coincida, pero el hilo de ejecución nunca llega ahí.
  * ────────────────────────────────────────────────────────────────────
  */
